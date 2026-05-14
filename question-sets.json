@@ -1,1 +1,1 @@
-["questions.yaml", "datadog-questions.yaml"]
+["questions.yaml", "datadog-questions.yaml", "aws-iam-module1-policy-structure.yaml", "aws-iam-module2-ai-agents.yaml", "aws-iam-module3-boundaries-passrole.yaml", "aws-iam-module4-general.yaml"]

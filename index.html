@@ -1279,6 +1279,372 @@
       .option-btn { padding: 0.65rem 0.6rem; font-size: 0.85rem; }
       .option-btn .option-letter { width: 26px; height: 26px; font-size: 0.75rem; margin-right: 0.5rem; }
     }
+
+    /* Player name inputs */
+    .player-input-group { display: flex; flex-direction: column; gap: 0.4rem; width: 100%; }
+    .player-input-group input[type="text"] {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    .player-input-group input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent, #d4af37);
+    }
+    .player-input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+
+    /* Names banner */
+    .names-banner {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.5px;
+    }
+    .names-banner .name-chip { padding: 0.25rem 0.75rem; border: 1px solid var(--border-subtle); border-radius: 999px; }
+    .names-banner .name-chip strong { color: var(--text-primary); margin-left: 0.4rem; }
+
+    /* Jeopardy player tiles */
+    .jq-players {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 0.75rem 0 1rem;
+    }
+    .jq-player-tile {
+      background: rgba(0,0,0,0.4);
+      border: 2px solid rgba(212,175,55,0.4);
+      border-radius: 8px;
+      padding: 0.5rem 0.9rem;
+      cursor: pointer;
+      min-width: 110px;
+      text-align: center;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+      font-family: Georgia, serif;
+    }
+    .jq-player-tile:hover { transform: translateY(-2px); border-color: rgba(212,175,55,0.8); }
+    .jq-player-tile.active {
+      border-color: #d4af37;
+      background: rgba(212,175,55,0.18);
+      box-shadow: 0 0 14px rgba(212,175,55,0.45);
+    }
+    .jq-player-name { font-size: 0.85rem; color: #fff; font-weight: 700; letter-spacing: 1px; }
+    .jq-player-score { font-size: 1.2rem; font-weight: 900; color: #d4af37; margin-top: 0.2rem; }
+    .jq-player-score.negative { color: #e74c3c; }
+
+    /* Lifelines */
+    .lifelines-bar {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin: 0.75rem 0 1rem;
+      flex-wrap: wrap;
+    }
+    .lifeline-btn {
+      background: rgba(212,175,55,0.08);
+      border: 2px solid rgba(212,175,55,0.55);
+      color: var(--text-primary);
+      border-radius: 50%;
+      width: 64px;
+      height: 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s, border-color 0.15s;
+      padding: 0;
+      position: relative;
+      text-align: center;
+      line-height: 1.1;
+    }
+    .lifeline-btn .lifeline-icon { font-size: 1.1rem; margin-bottom: 2px; }
+    .lifeline-btn:hover:not(.used):not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 0 16px rgba(212,175,55,0.55);
+      background: rgba(212,175,55,0.2);
+    }
+    .lifeline-btn.used, .lifeline-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      filter: grayscale(0.7);
+    }
+    .lifeline-btn.used::after {
+      content: '';
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 50%;
+      height: 3px;
+      background: #e74c3c;
+      transform: rotate(-20deg);
+      border-radius: 2px;
+    }
+    .option-btn.eliminated {
+      pointer-events: none;
+      filter: grayscale(1);
+      opacity: 0.4;
+      transition: opacity 0.4s, filter 0.4s;
+    }
+    .option-btn.eliminated > span:not(.option-letter) { visibility: hidden; }
+    .option-btn.eliminated .option-letter {
+      background: rgba(231, 76, 60, 0.3) !important;
+      color: rgba(255, 255, 255, 0.4) !important;
+      text-decoration: line-through;
+    }
+
+    /* Lifeline modal */
+    .lifeline-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(4px);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .lifeline-modal-backdrop.active { display: flex; }
+    .lifeline-modal {
+      background: var(--bg-primary, #1a1a1a);
+      border: 2px solid #d4af37;
+      border-radius: 12px;
+      max-width: 500px;
+      width: 100%;
+      padding: 1.5rem;
+      box-shadow: 0 0 40px rgba(212,175,55,0.5);
+      animation: heroEnter 0.4s ease-out;
+    }
+    .lifeline-modal h3 {
+      margin: 0 0 1rem;
+      color: #d4af37;
+      font-family: Georgia, serif;
+      letter-spacing: 1px;
+      text-align: center;
+    }
+    .lifeline-modal .friend-quote {
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      padding: 1rem;
+      border-left: 3px solid #d4af37;
+      background: rgba(212,175,55,0.05);
+      margin: 0.5rem 0 1rem;
+      line-height: 1.5;
+    }
+    .lifeline-modal .friend-attribution {
+      text-align: right;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .audience-chart {
+      display: flex;
+      gap: 0.5rem;
+      align-items: flex-end;
+      height: 180px;
+      margin: 1rem 0;
+      padding: 0 0.5rem;
+    }
+    .audience-bar-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      height: 100%;
+    }
+    .audience-bar-fill {
+      width: 100%;
+      background: linear-gradient(180deg, #d4af37, #8b6914);
+      border-radius: 4px 4px 0 0;
+      transition: height 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+      height: 0;
+      box-shadow: 0 0 12px rgba(212,175,55,0.4);
+    }
+    .audience-bar-pct { color: #d4af37; font-weight: 700; font-size: 0.9rem; }
+    .audience-bar-letter {
+      color: var(--text-primary);
+      font-weight: 700;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+    .lifeline-modal .modal-close {
+      width: 100%;
+      padding: 0.75rem;
+      background: #d4af37;
+      color: #000;
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      letter-spacing: 1px;
+      margin-top: 0.5rem;
+    }
+    .lifeline-modal .modal-close:hover { background: #f0c850; }
+
+    .phone-pause { text-align: center; padding: 1rem 0.5rem; }
+    .phone-pause-icon {
+      font-size: 3.5rem;
+      color: #d4af37;
+      margin-bottom: 0.5rem;
+      animation: phoneRing 1.2s ease-in-out infinite;
+      display: inline-block;
+    }
+    @keyframes phoneRing {
+      0%, 100% { transform: rotate(0deg); }
+      10%, 30% { transform: rotate(-15deg); }
+      20%, 40% { transform: rotate(15deg); }
+      50% { transform: rotate(0deg); }
+    }
+    .phone-pause-headline {
+      font-family: Georgia, serif;
+      font-size: 1.4rem;
+      color: #d4af37;
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+    }
+    .phone-pause-sub {
+      color: var(--text-primary);
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+    }
+    .phone-pause-hint {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .audience-pause { text-align: center; padding: 0.5rem; }
+    .audience-pause-icon { font-size: 3rem; color: #d4af37; margin-bottom: 0.25rem; display: inline-block; }
+    .audience-pause-headline {
+      font-family: Georgia, serif;
+      font-size: 1.3rem;
+      color: #d4af37;
+      letter-spacing: 2px;
+      margin-bottom: 0.25rem;
+    }
+    .audience-pause-sub { color: var(--text-primary); font-size: 1rem; margin-bottom: 0.75rem; }
+    .audience-options-list {
+      list-style: none;
+      margin: 0 0 1rem;
+      padding: 0;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .audience-option {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 0.6rem;
+      align-items: center;
+      padding: 0.5rem 0.75rem;
+      background: rgba(212,175,55,0.08);
+      border: 1px solid rgba(212,175,55,0.3);
+      border-radius: 6px;
+    }
+    .audience-option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(212,175,55,0.25);
+      color: #d4af37;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+    .audience-option-text { color: var(--text-primary); font-size: 0.95rem; }
+    .audience-pause-hint { color: var(--text-secondary); font-size: 0.85rem; line-height: 1.5; }
+
+    /* Leaderboard */
+    .leaderboard {
+      width: 100%;
+      margin-top: 1rem;
+      padding: 1rem;
+      background: var(--bg-secondary, rgba(255,255,255,0.03));
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+    }
+    .leaderboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+    .leaderboard-header h3 {
+      margin: 0;
+      color: #d4af37;
+      font-family: Georgia, serif;
+      letter-spacing: 1px;
+      font-size: 1.05rem;
+    }
+    .leaderboard-clear {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-family: inherit;
+    }
+    .leaderboard-clear:hover { color: #e74c3c; border-color: #e74c3c; }
+    .leaderboard-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 600px) { .leaderboard-cols { grid-template-columns: 1fr; } }
+    .leaderboard-col h4 {
+      margin: 0 0 0.4rem;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+    .leaderboard-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .leaderboard-list li {
+      display: grid;
+      grid-template-columns: 1.5rem 1fr auto;
+      gap: 0.5rem;
+      align-items: center;
+      padding: 0.35rem 0.5rem;
+      background: rgba(212,175,55,0.05);
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    .leaderboard-list li.rank-1 { background: rgba(212,175,55,0.18); }
+    .leaderboard-list .lb-rank { color: #d4af37; font-weight: 700; }
+    .leaderboard-list .lb-name { color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .leaderboard-list .lb-score { color: #d4af37; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .leaderboard-list .lb-score.negative { color: #e74c3c; }
+    .leaderboard-empty { color: var(--text-secondary); font-size: 0.85rem; font-style: italic; }
   </style>
 </head>
 <body>
@@ -1306,6 +1672,31 @@
           <button class="mode-btn active" id="modeMillionaire" onclick="setGameMode('millionaire')">Who Wants to Be a Millionaire</button>
           <button class="mode-btn" id="modeJeopardy" onclick="setGameMode('jeopardy')">Jeopardy</button>
         </div>
+        <hr style="width: 100%; border: none; border-top: 1px solid var(--border-subtle); margin: 0.25rem 0;">
+
+        <!-- Millionaire players -->
+        <div id="millionairePlayersGroup" class="player-input-group">
+          <label style="font-size: 1rem; color: var(--text-primary); margin-bottom: 0.25rem;">Players</label>
+          <div class="player-input-row">
+            <input type="text" id="mHostName" placeholder="Host name" maxlength="24">
+            <input type="text" id="mPlayerName" placeholder="Contestant name" maxlength="24">
+          </div>
+        </div>
+
+        <!-- Jeopardy players -->
+        <div id="jeopardyPlayersGroup" class="player-input-group" style="display:none;">
+          <label style="font-size: 1rem; color: var(--text-primary); margin-bottom: 0.25rem;">Players</label>
+          <input type="text" id="jHostName" placeholder="Host name" maxlength="24">
+          <div class="player-input-row">
+            <input type="text" id="jPlayer1" placeholder="Player 1" maxlength="20">
+            <input type="text" id="jPlayer2" placeholder="Player 2 (optional)" maxlength="20">
+          </div>
+          <div class="player-input-row">
+            <input type="text" id="jPlayer3" placeholder="Player 3 (optional)" maxlength="20">
+            <input type="text" id="jPlayer4" placeholder="Player 4 (optional)" maxlength="20">
+          </div>
+        </div>
+
         <hr style="width: 100%; border: none; border-top: 1px solid var(--border-subtle); margin: 0.25rem 0;">
         <label style="font-size: 1rem; color: var(--text-primary); margin-bottom: 0.25rem;">Question Sets</label>
         <div id="questionSetToggles"></div>
@@ -1358,11 +1749,28 @@
           </label>
         </div>
       </div>
+      <div class="leaderboard">
+        <div class="leaderboard-header">
+          <h3>Leaderboard</h3>
+          <button class="leaderboard-clear" onclick="clearLeaderboard()">Clear</button>
+        </div>
+        <div class="leaderboard-cols">
+          <div class="leaderboard-col">
+            <h4>Millionaire — Top 5</h4>
+            <ol class="leaderboard-list" id="lbMillionaire"></ol>
+          </div>
+          <div class="leaderboard-col">
+            <h4>Jeopardy — Top 5</h4>
+            <ol class="leaderboard-list" id="lbJeopardy"></ol>
+          </div>
+        </div>
+      </div>
       <button class="btn-start" onclick="startGame()">Start Game</button>
     </div>
 
     <!-- Question Panel -->
     <div class="question-panel" id="questionPanel">
+      <div class="names-banner" id="namesBanner" style="display:none;"></div>
       <div class="scoreboard">
         <div class="stat">
           <div class="stat-value" id="currentScore">$0</div>
@@ -1394,6 +1802,20 @@
 
       <div class="question-text" id="questionText"></div>
 
+      <div class="lifelines-bar" id="lifelinesBar">
+        <button class="lifeline-btn" id="lifeline5050" onclick="useFiftyFifty()" title="Eliminate two wrong answers">
+          <span class="lifeline-icon">50:50</span>
+        </button>
+        <button class="lifeline-btn" id="lifelinePhone" onclick="usePhoneAFriend()" title="Phone a Friend">
+          <span class="lifeline-icon">&#x260E;</span>
+          <span>FRIEND</span>
+        </button>
+        <button class="lifeline-btn" id="lifelineAudience" onclick="useAskAudience()" title="Ask the Audience">
+          <span class="lifeline-icon">&#x1F465;</span>
+          <span>AUDIENCE</span>
+        </button>
+      </div>
+
       <div class="options" id="optionsContainer"></div>
 
       <div class="reference-panel" id="referencePanel">
@@ -1423,12 +1845,15 @@
         <div style="font-family:Georgia,serif;font-size:1.4rem;font-weight:900;color:#fff;text-shadow:0 0 10px rgba(212,175,55,0.5);letter-spacing:3px;">JEOPARDY!</div>
         <div class="board-stats"><span id="jeopardyAnswered">0</span> answered</div>
       </div>
+      <div class="names-banner" id="jqHostBanner" style="display:none;"></div>
+      <div class="jq-players" id="jqPlayers"></div>
       <div class="jeopardy-grid" id="jeopardyGrid"></div>
       <button class="btn-settings" onclick="goToSettings()" style="margin-top:1.5rem;">Back to Settings</button>
     </div>
 
     <!-- Jeopardy Question View -->
     <div class="jeopardy-question" id="jeopardyQuestion">
+      <div class="jq-players" id="jqPlayersInQuestion"></div>
       <div class="jq-scorebar">
         <span class="jq-scorebar-score">$<span id="jqLiveScore">0</span></span>
         <span class="jq-scorebar-progress"><span id="jqLiveProgress">0</span> / <span id="jqLiveTotal">0</span></span>
@@ -1487,6 +1912,15 @@
     </div>
   </div>
 
+  <!-- Lifeline modal -->
+  <div class="lifeline-modal-backdrop" id="lifelineModal" onclick="if(event.target===this)closeLifelineModal()">
+    <div class="lifeline-modal">
+      <h3 id="lifelineModalTitle"></h3>
+      <div id="lifelineModalBody"></div>
+      <button class="modal-close" onclick="closeLifelineModal()">Continue</button>
+    </div>
+  </div>
+
   <footer class="disclaimer">
     Disclaimer: No actual money is awarded. Playing this game will not make you a millionaire. Side effects may include an unreasonable knowledge of OCSF.
   </footer>
@@ -1542,6 +1976,14 @@
     let jqTimerInterval = null;
     let jqAutoAdvanceInterval = null;
     let jqCurrentQuestion = null;
+    // Player state
+    let hostName = '';
+    let participantName = '';
+    let jeopardyPlayers = []; // [{name, score}]
+    let jeopardyActivePlayer = 0;
+    // Lifelines (Millionaire) — each usable once per game
+    let lifelines = { fiftyFifty: true, phoneAFriend: true, askAudience: true };
+    let lifelineLocked = false; // disabled after answer chosen until next question
 
     function goToSettings() {
       // Stop all timers
@@ -1565,6 +2007,10 @@
       jqTimerInterval = null;
       jqScanInterval = null;
       jqAutoAnswerTimeout = null;
+
+      // Close any open lifeline modal
+      const lm = document.getElementById('lifelineModal');
+      if (lm) lm.classList.remove('active');
 
       // Hide all panels, show start screen
       document.getElementById('questionPanel').classList.remove('active');
@@ -1782,9 +2228,28 @@
       adsEnabled = document.getElementById('adsToggle').checked;
 
       if (gameMode === 'jeopardy') {
+        const names = [
+          document.getElementById('jPlayer1').value.trim(),
+          document.getElementById('jPlayer2').value.trim(),
+          document.getElementById('jPlayer3').value.trim(),
+          document.getElementById('jPlayer4').value.trim()
+        ].filter(n => n.length > 0);
+        if (names.length === 0) names.push('Player 1');
+        jeopardyPlayers = names.map(n => ({ name: n, score: 0 }));
+        jeopardyActivePlayer = 0;
+        hostName = document.getElementById('jHostName').value.trim();
         startJeopardy();
         return;
       }
+
+      hostName = document.getElementById('mHostName').value.trim();
+      participantName = document.getElementById('mPlayerName').value.trim();
+      renderNamesBanner();
+
+      // Reset lifelines once per game
+      lifelines = { fiftyFifty: true, phoneAFriend: true, askAudience: true };
+      lifelineLocked = false;
+      renderLifelines();
 
       rebuildQuestions();
       gameSequence = buildGameSequence();
@@ -1877,34 +2342,60 @@
       hideReference();
       stopAutoAdvance();
       updateLadder();
+      lifelineLocked = false;
+      renderLifelines();
       startTimer();
     }
+
+    let timerRemaining = 0;
+    let timerTotal = 0;
 
     function startTimer() {
       clearInterval(timerInterval);
       const fill = document.getElementById('timerFill');
       fill.className = 'timer-fill';
-      let remaining = questionTime * 10; // tenths of a second
-      const total = remaining;
+      timerRemaining = questionTime * 10; // tenths of a second
+      timerTotal = timerRemaining;
+      runTimerTick();
+    }
 
+    function runTimerTick() {
+      clearInterval(timerInterval);
+      const fill = document.getElementById('timerFill');
       timerInterval = setInterval(() => {
-        remaining--;
-        const pct = (remaining / total) * 100;
+        timerRemaining--;
+        const pct = (timerRemaining / timerTotal) * 100;
         fill.style.width = pct + '%';
 
         if (pct < 30) fill.classList.add('warning');
 
-        if (remaining <= 0) {
+        if (timerRemaining <= 0) {
           clearInterval(timerInterval);
+          timerInterval = null;
           fill.classList.add('expired');
           timeUp();
         }
       }, 100);
     }
 
+    function pauseTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function resumeTimer() {
+      if (timerRemaining > 0 && !timerInterval && gameMode === 'millionaire') {
+        runTimerTick();
+      }
+    }
+
     function timeUp() {
       const q = gameSequence[currentIndex].data;
       const btns = document.querySelectorAll('.option-btn');
+      lifelineLocked = true;
+      renderLifelines();
       let correctBtnRef = null;
       btns.forEach(btn => {
         btn.classList.add('disabled');
@@ -2000,6 +2491,8 @@
       const q = gameSequence[currentIndex].data;
       const btns = document.querySelectorAll('.option-btn');
 
+      lifelineLocked = true;
+      renderLifelines();
       btns.forEach(b => b.classList.add('disabled'));
 
       let correctBtnRef = null;
@@ -2057,19 +2550,24 @@
 
       const totalQuestions = gameSequence.filter(s => s.type === 'question').length;
       const title = document.getElementById('resultsTitle');
+      const who = participantName || '';
       if (correctCount === totalQuestions) {
-        title.textContent = 'Battle Bits Master!';
+        title.textContent = who ? `${who} — Battle Bits Master!` : 'Battle Bits Master!';
       } else if (correctCount >= 7) {
-        title.textContent = 'Impressive!';
+        title.textContent = who ? `Impressive, ${who}!` : 'Impressive!';
       } else if (correctCount >= 4) {
-        title.textContent = 'Not Bad!';
+        title.textContent = who ? `Not Bad, ${who}!` : 'Not Bad!';
       } else {
-        title.textContent = 'Better Luck Next Time';
+        title.textContent = who ? `Better Luck Next Time, ${who}` : 'Better Luck Next Time';
       }
 
       document.getElementById('finalScore').textContent = `$${score.toLocaleString()}`;
       document.getElementById('resultsCorrect').textContent = `${correctCount} of ${totalQuestions} correct`;
       document.getElementById('resultsBestStreak').textContent = `Best streak: ${bestStreak}`;
+
+      if (participantName) {
+        recordScore('millionaire', participantName, score, { correct: correctCount, total: totalQuestions, bestStreak });
+      }
 
       updateLadder();
 
@@ -2109,6 +2607,8 @@
       gameMode = mode;
       document.getElementById('modeMillionaire').classList.toggle('active', mode === 'millionaire');
       document.getElementById('modeJeopardy').classList.toggle('active', mode === 'jeopardy');
+      document.getElementById('millionairePlayersGroup').style.display = mode === 'millionaire' ? '' : 'none';
+      document.getElementById('jeopardyPlayersGroup').style.display = mode === 'jeopardy' ? '' : 'none';
 
       // Adjust default question count for Jeopardy (25 fits a 5x5 board on 16:9)
       const slider = document.getElementById('questionCountSetting');
@@ -2127,6 +2627,218 @@
       document.getElementById('jqModeAuto').classList.toggle('active', mode === 'auto');
     }
 
+    // ── Leaderboard (persistent) ──
+    const LB_KEY = 'dd-trivia-leaderboard-v1';
+    let leaderboard = { millionaire: [], jeopardy: [] };
+
+    function loadLeaderboard() {
+      try {
+        const raw = localStorage.getItem(LB_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            leaderboard = {
+              millionaire: Array.isArray(parsed.millionaire) ? parsed.millionaire : [],
+              jeopardy: Array.isArray(parsed.jeopardy) ? parsed.jeopardy : []
+            };
+          }
+        }
+      } catch (e) { /* ignore */ }
+    }
+
+    function saveLeaderboard() {
+      try { localStorage.setItem(LB_KEY, JSON.stringify(leaderboard)); } catch (e) { /* ignore */ }
+    }
+
+    function recordScore(mode, name, score, extra) {
+      if (!name) return;
+      const entry = { name, score, date: new Date().toISOString(), ...(extra || {}) };
+      const list = leaderboard[mode] || (leaderboard[mode] = []);
+      list.push(entry);
+      list.sort((a, b) => b.score - a.score);
+      // Keep top 50 to avoid unbounded growth
+      if (list.length > 50) list.length = 50;
+      saveLeaderboard();
+      renderLeaderboard();
+    }
+
+    function renderLeaderboard() {
+      const renderList = (id, entries) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (!entries.length) {
+          el.innerHTML = '<li class="leaderboard-empty">No scores yet</li>';
+          return;
+        }
+        el.innerHTML = entries.slice(0, 5).map((e, i) => `
+          <li class="rank-${i + 1}">
+            <span class="lb-rank">${i + 1}</span>
+            <span class="lb-name" title="${escapeHtml(e.name)}">${escapeHtml(e.name)}</span>
+            <span class="lb-score${e.score < 0 ? ' negative' : ''}">$${e.score.toLocaleString()}</span>
+          </li>
+        `).join('');
+      };
+      renderList('lbMillionaire', leaderboard.millionaire);
+      renderList('lbJeopardy', leaderboard.jeopardy);
+    }
+
+    function clearLeaderboard() {
+      if (!confirm('Clear all leaderboard entries? This cannot be undone.')) return;
+      leaderboard = { millionaire: [], jeopardy: [] };
+      saveLeaderboard();
+      renderLeaderboard();
+    }
+
+    // ── Player display ──
+    function renderNamesBanner() {
+      const banner = document.getElementById('namesBanner');
+      const parts = [];
+      if (hostName) parts.push(`<span class="name-chip">Host<strong>${escapeHtml(hostName)}</strong></span>`);
+      if (participantName) parts.push(`<span class="name-chip">Contestant<strong>${escapeHtml(participantName)}</strong></span>`);
+      banner.innerHTML = parts.join('');
+      banner.style.display = parts.length ? 'flex' : 'none';
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function renderJeopardyPlayers() {
+      const hostBanner = document.getElementById('jqHostBanner');
+      if (hostName) {
+        hostBanner.innerHTML = `<span class="name-chip">Host<strong>${escapeHtml(hostName)}</strong></span>`;
+        hostBanner.style.display = 'flex';
+      } else {
+        hostBanner.style.display = 'none';
+      }
+      const html = jeopardyPlayers.map((p, i) => {
+        const negClass = p.score < 0 ? ' negative' : '';
+        return `<div class="jq-player-tile${i === jeopardyActivePlayer ? ' active' : ''}" onclick="setActivePlayer(${i})">
+          <div class="jq-player-name">${escapeHtml(p.name)}</div>
+          <div class="jq-player-score${negClass}">$${p.score.toLocaleString()}</div>
+        </div>`;
+      }).join('');
+      document.getElementById('jqPlayers').innerHTML = html;
+      document.getElementById('jqPlayersInQuestion').innerHTML = html;
+    }
+
+    function setActivePlayer(i) {
+      if (i < 0 || i >= jeopardyPlayers.length) return;
+      jeopardyActivePlayer = i;
+      renderJeopardyPlayers();
+    }
+
+    // ── Lifelines (Millionaire) ──
+    function renderLifelines() {
+      const bar = document.getElementById('lifelinesBar');
+      if (gameMode !== 'millionaire') { bar.style.display = 'none'; return; }
+      bar.style.display = 'flex';
+      const map = [
+        ['lifeline5050', lifelines.fiftyFifty],
+        ['lifelinePhone', lifelines.phoneAFriend],
+        ['lifelineAudience', lifelines.askAudience]
+      ];
+      for (const [id, available] of map) {
+        const btn = document.getElementById(id);
+        if (!btn) continue;
+        btn.classList.toggle('used', !available);
+        btn.disabled = !available || lifelineLocked;
+      }
+    }
+
+    function getOptionButtons() {
+      return [...document.querySelectorAll('#optionsContainer .option-btn')]
+        .filter(b => !b.classList.contains('eliminated'));
+    }
+
+    function getCurrentMillionaireQuestion() {
+      if (gameMode !== 'millionaire') return null;
+      const item = gameSequence[currentIndex];
+      return item && item.type === 'question' ? item.data : null;
+    }
+
+    function useFiftyFifty() {
+      if (!lifelines.fiftyFifty || lifelineLocked) return;
+      const q = getCurrentMillionaireQuestion();
+      if (!q) return;
+      const correctLetter = String(q.answer || '').trim().toUpperCase();
+      const btns = getOptionButtons();
+      const wrong = btns.filter(b => {
+        const l = b.querySelector('.option-letter').textContent.trim().toUpperCase();
+        return l !== correctLetter;
+      });
+      // Always eliminate exactly 2 wrong options (or all wrong if fewer than 2)
+      const toEliminate = shuffle(wrong).slice(0, Math.min(2, wrong.length));
+      toEliminate.forEach(b => {
+        b.classList.add('eliminated');
+        b.disabled = true;
+        b.onclick = null;
+      });
+      lifelines.fiftyFifty = false;
+      renderLifelines();
+    }
+
+    function usePhoneAFriend() {
+      if (!lifelines.phoneAFriend || lifelineLocked) return;
+      const q = getCurrentMillionaireQuestion();
+      if (!q) return;
+      const who = participantName ? escapeHtml(participantName) : 'Contestant';
+      const body = `
+        <div class="phone-pause">
+          <div class="phone-pause-icon">&#x260E;</div>
+          <div class="phone-pause-headline">Timer Paused</div>
+          <div class="phone-pause-sub">${who}, place your call.</div>
+          <div class="phone-pause-hint">Click <strong>Resume</strong> when you're ready to continue. The timer will pick up where it left off.</div>
+        </div>
+      `;
+      pauseTimer();
+      openLifelineModal('Phone a Friend', body, 'Resume');
+      lifelines.phoneAFriend = false;
+      renderLifelines();
+    }
+
+    function useAskAudience() {
+      if (!lifelines.askAudience || lifelineLocked) return;
+      const q = getCurrentMillionaireQuestion();
+      if (!q) return;
+      const remainingLetters = getOptionButtons().map(b => b.querySelector('.option-letter').textContent.trim().toUpperCase());
+      const rows = ['A', 'B', 'C', 'D']
+        .filter(l => q.options[l] && remainingLetters.includes(l))
+        .map(l => `
+          <li class="audience-option">
+            <span class="audience-option-letter">${l}</span>
+            <span class="audience-option-text">${escapeHtml(q.options[l])}</span>
+          </li>
+        `).join('');
+      const body = `
+        <div class="audience-pause">
+          <div class="audience-pause-icon">&#x1F465;</div>
+          <div class="audience-pause-headline">Timer Paused</div>
+          <div class="audience-pause-sub">Poll the audience.</div>
+          <ul class="audience-options-list">${rows}</ul>
+          <div class="audience-pause-hint">Click <strong>Resume</strong> when you're ready to continue. The timer will pick up where it left off.</div>
+        </div>
+      `;
+      pauseTimer();
+      openLifelineModal('Ask the Audience', body, 'Resume');
+      lifelines.askAudience = false;
+      renderLifelines();
+    }
+
+    function openLifelineModal(title, bodyHtml, closeLabel) {
+      document.getElementById('lifelineModalTitle').textContent = title;
+      document.getElementById('lifelineModalBody').innerHTML = bodyHtml;
+      const closeBtn = document.querySelector('#lifelineModal .modal-close');
+      if (closeBtn) closeBtn.textContent = closeLabel || 'Continue';
+      document.getElementById('lifelineModal').classList.add('active');
+    }
+
+    function closeLifelineModal() {
+      document.getElementById('lifelineModal').classList.remove('active');
+      // Only resume if the question is still active (not yet answered / timed out)
+      if (!lifelineLocked) resumeTimer();
+    }
+
     // ── Jeopardy Mode ──
     function startJeopardy() {
       rebuildQuestions();
@@ -2143,6 +2855,7 @@
       document.getElementById('jeopardyBoard').classList.remove('active');
 
       updateJeopardyScoreboard();
+      renderJeopardyPlayers();
 
       // Always show the board first, then pick
       buildJeopardyGrid();
@@ -2215,6 +2928,7 @@
       document.getElementById('jqLiveScore').textContent = jeopardyScore.toLocaleString();
       document.getElementById('jqLiveProgress').textContent = jeopardyUsed.size;
       document.getElementById('jqLiveTotal').textContent = jeopardyQuestions.length;
+      renderJeopardyPlayers();
     }
 
     function jeopardySelectQuestion(idx) {
@@ -2312,12 +3026,14 @@
       if (letter === q.answer) {
         btn.classList.add('correct');
         jeopardyScore += q.value;
+        if (jeopardyPlayers[jeopardyActivePlayer]) jeopardyPlayers[jeopardyActivePlayer].score += q.value;
         celebrateCorrect(btn);
         correctBtn = btn;
         jqRevealAnswer(btn, [...btns]);
       } else {
         btn.classList.add('wrong');
         jeopardyScore -= q.value;
+        if (jeopardyPlayers[jeopardyActivePlayer]) jeopardyPlayers[jeopardyActivePlayer].score -= q.value;
         // Screen shake + red flash
         document.querySelector('.jeopardy-question').style.animation = 'screenShake 0.5s ease-out';
         setTimeout(() => document.querySelector('.jeopardy-question').style.animation = '', 600);
@@ -2551,15 +3267,24 @@
       screen.classList.add('active');
 
       const title = document.getElementById('resultsTitle');
-      if (jeopardyScore > 0) {
-        title.textContent = 'Great Game!';
+      const sorted = [...jeopardyPlayers].sort((a, b) => b.score - a.score);
+      const winner = sorted[0];
+      if (winner && winner.score > 0 && jeopardyPlayers.length > 1) {
+        title.textContent = `${winner.name} Wins!`;
+      } else if (winner && winner.score > 0) {
+        title.textContent = `Great Game, ${winner.name}!`;
       } else {
         title.textContent = 'Better Luck Next Time';
       }
 
-      document.getElementById('finalScore').textContent = `$${jeopardyScore.toLocaleString()}`;
-      document.getElementById('resultsCorrect').textContent = `${jeopardyUsed.size} questions answered`;
-      document.getElementById('resultsBestStreak').textContent = '';
+      document.getElementById('finalScore').textContent = `$${(winner ? winner.score : jeopardyScore).toLocaleString()}`;
+      const leaderboard = sorted.map((p, i) => `${i + 1}. ${p.name}: $${p.score.toLocaleString()}`).join('  •  ');
+      document.getElementById('resultsCorrect').textContent = leaderboard || `${jeopardyUsed.size} questions answered`;
+      document.getElementById('resultsBestStreak').textContent = `${jeopardyUsed.size} questions answered`;
+
+      jeopardyPlayers.forEach(p => {
+        if (p.name) recordScore('jeopardy', p.name, p.score, { questions: jeopardyUsed.size });
+      });
 
       if (loopMode) startRestart();
     }
@@ -2766,6 +3491,8 @@
 
     // Load on page init
     Promise.all([loadAllQuestions(), loadAds()]);
+    loadLeaderboard();
+    renderLeaderboard();
 
     // ── Debug Terminal ──
     function toggleTerminal() {

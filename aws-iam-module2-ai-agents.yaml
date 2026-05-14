@@ -1,0 +1,243 @@
+metadata:
+  title: "AWS IAM Module 2 — Using AI Agents to Refine IAM Policies"
+  version: "1.0"
+questions:
+  - id: 1
+    value: 100
+    difficulty: "Easy"
+    question: "Which AWS service generates least-privilege IAM policies from CloudTrail activity history?"
+    options:
+      A: "Amazon GuardDuty"
+      B: "IAM Access Analyzer"
+      C: "AWS Config"
+      D: "AWS Trusted Advisor"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-generation.html"
+
+  - id: 2
+    value: 200
+    difficulty: "Easy"
+    question: "Amazon Q Developer can assist engineers with which IAM-related task directly inside the AWS Management Console?"
+    options:
+      A: "Generating root credentials"
+      B: "Explaining and drafting IAM policies in natural language"
+      C: "Disabling MFA on users"
+      D: "Rotating EC2 key pairs"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/security-iam.html"
+
+  - id: 3
+    value: 300
+    difficulty: "Easy"
+    question: "When an AI agent built on Amazon Bedrock Agents needs to call AWS APIs (for example, via an action group), the agent uses which AWS construct to obtain permissions?"
+    options:
+      A: "An access key embedded in the prompt"
+      B: "An IAM service role assumed by the agent"
+      C: "The end-user's password"
+      D: "An anonymous principal"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-permissions.html"
+
+  - id: 4
+    value: 400
+    difficulty: "Easy"
+    question: "Which is the recommended FIRST step before letting an AI assistant rewrite a production IAM policy?"
+    options:
+      A: "Delete the existing policy and start over"
+      B: "Review proposed changes in a non-production account and run IAM Access Analyzer policy validation"
+      C: "Attach the new policy directly to the root user"
+      D: "Disable CloudTrail to reduce noise"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-validation.html"
+
+  - id: 5
+    value: 500
+    difficulty: "Easy"
+    question: "IAM Access Analyzer's 'unused access' findings help refine policies by surfacing what?"
+    options:
+      A: "IAM users, roles, and permissions that have not been used over a specified period"
+      B: "Cost optimizations for EC2"
+      C: "VPC peering opportunities"
+      D: "S3 storage class recommendations"
+    answer: "A"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html#what-is-access-analyzer-unused-access-analysis"
+
+  - id: 6
+    value: 600
+    difficulty: "Medium"
+    question: "An AI agent suggests a policy with Action: \"s3:*\" on Resource: \"*\". Which validator feature most directly flags this as overly permissive?"
+    options:
+      A: "IAM Access Analyzer policy validation 'security warning' findings"
+      B: "CloudWatch metric filters"
+      C: "AWS Cost Explorer"
+      D: "Amazon Macie"
+    answer: "A"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-validation.html"
+
+  - id: 7
+    value: 700
+    difficulty: "Medium"
+    question: "What input does IAM Access Analyzer policy generation use to propose a least-privilege policy for an existing role?"
+    options:
+      A: "The role's tags"
+      B: "The role's CloudTrail event history over a chosen time window"
+      C: "Static analysis of attached managed policies"
+      D: "AWS Config snapshots only"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-generation.html"
+
+  - id: 8
+    value: 800
+    difficulty: "Medium"
+    question: "When designing an AI agent that calls multiple AWS services, why is using a dedicated IAM role per agent preferable to a single shared role?"
+    options:
+      A: "It is cheaper than a shared role"
+      B: "It enables least privilege and clearer blast-radius isolation between agents"
+      C: "It allows the root user to be reused"
+      D: "It is the only configuration that supports CloudTrail"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+
+  - id: 9
+    value: 900
+    difficulty: "Medium"
+    question: "Which IAM policy element should an AI-generated agent policy include to limit how long credentials retrieved via STS remain valid?"
+    options:
+      A: "MaxSessionDuration on the role and/or DurationSeconds on AssumeRole"
+      B: "TTL header in S3"
+      C: "ExpiresOn tag"
+      D: "There is no way to limit STS credential lifetime"
+    answer: "A"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html#id_roles_use_view-role-max-session"
+
+  - id: 10
+    value: 1000
+    difficulty: "Medium"
+    question: "An AI assistant offers to add `\"Condition\": { \"Bool\": { \"aws:MultiFactorAuthPresent\": \"true\" } }` to a sensitive policy. What does this accomplish?"
+    options:
+      A: "Forces the user to use a hardware token specifically"
+      B: "Allows the action only when the calling session was authenticated with MFA"
+      C: "Disables MFA for the user"
+      D: "Logs MFA events to CloudTrail"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-multifactorauthpresent"
+
+  - id: 11
+    value: 1500
+    difficulty: "Medium"
+    question: "Which AWS-recommended pattern lets you safely review AI-generated policy changes before deployment?"
+    options:
+      A: "Apply changes directly to production and roll back if something breaks"
+      B: "Use infrastructure-as-code (CloudFormation/CDK/Terraform) with code review and Access Analyzer policy validation in CI"
+      C: "Email the JSON to a colleague"
+      D: "Use the root account to manually apply"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+
+  - id: 12
+    value: 2000
+    difficulty: "Medium"
+    question: "Why should an AI agent refining IAM policies avoid suggesting `iam:PassRole` with `Resource: \"*\"`?"
+    options:
+      A: "It triggers a billing alert"
+      B: "It allows passing ANY role to a service, often enabling privilege escalation"
+      C: "It is not a valid IAM action"
+      D: "It prevents CloudTrail logging"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html"
+
+  - id: 13
+    value: 2500
+    difficulty: "Medium"
+    question: "Which input would MOST improve an LLM-based assistant's ability to write a least-privilege policy for an existing application?"
+    options:
+      A: "Free-form description: 'give it the permissions it needs'"
+      B: "Recent CloudTrail events the app generated plus the exact resources it must touch"
+      C: "The application's source code license"
+      D: "The AWS account billing data"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-generation.html"
+
+  - id: 14
+    value: 3000
+    difficulty: "Medium"
+    question: "An AI agent proposes adding `aws:PrincipalOrgID` to a resource policy. What is the security benefit?"
+    options:
+      A: "It restricts access to principals from a specific AWS Organization, blocking cross-org access"
+      B: "It enables public access"
+      C: "It bypasses SCPs"
+      D: "It allows IAM users without MFA"
+    answer: "A"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-principalorgid"
+
+  - id: 15
+    value: 3500
+    difficulty: "Medium"
+    question: "When an AI agent integrates with AWS via Bedrock Agents action groups, which Lambda execution permission pattern is recommended?"
+    options:
+      A: "Grant the Lambda function admin privileges to handle any tool call"
+      B: "Scope the Lambda's execution role to the minimum APIs and resources it actually invokes"
+      C: "Use the Bedrock service role for the Lambda runtime"
+      D: "Embed long-lived access keys in the Lambda environment variables"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-lambda.html"
+
+  - id: 16
+    value: 4000
+    difficulty: "Hard"
+    question: "You ask an AI assistant to tighten a policy and it removes an action that the application secretly relies on (a 'silent permission'). Which AWS feature would have surfaced that dependency BEFORE deployment?"
+    options:
+      A: "AWS Config conformance pack"
+      B: "IAM Access Analyzer policy generation reviewing CloudTrail activity for the principal"
+      C: "AWS Cost Anomaly Detection"
+      D: "Amazon Inspector"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-generation.html"
+
+  - id: 17
+    value: 4500
+    difficulty: "Hard"
+    question: "When letting an AI agent assume a role to autonomously modify IAM policies, which guardrail is MOST effective at preventing the agent from escalating its own privileges?"
+    options:
+      A: "Attaching a permissions boundary that caps the agent role's maximum privileges"
+      B: "Renaming the role"
+      C: "Adding a tag named 'AI'"
+      D: "Increasing the session duration"
+    answer: "A"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+
+  - id: 18
+    value: 5000
+    difficulty: "Hard"
+    question: "An AI policy refinement workflow recommends moving from broad allows to explicit allows plus targeted denies. Which policy element is the canonical place for those targeted denies in AWS Organizations?"
+    options:
+      A: "Bucket ACLs"
+      B: "Service Control Policies (SCPs)"
+      C: "VPC NACLs"
+      D: "Resource tags"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+
+  - id: 19
+    value: 6000
+    difficulty: "Hard"
+    question: "Which combination is the AWS-recommended pipeline for AI-assisted IAM policy refinement at scale?"
+    options:
+      A: "Manual JSON edits in the console with no review"
+      B: "AI draft → policy validation (Access Analyzer) → custom policy checks against reference policies → peer review → IaC deployment"
+      C: "AI draft → apply to prod immediately → monitor CloudWatch"
+      D: "Wait for an incident, then refine"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-custom-policy-checks.html"
+
+  - id: 20
+    value: 7000
+    difficulty: "Hard"
+    question: "An AI agent proposes a Condition `\"aws:ResourceTag/Project\": \"${aws:PrincipalTag/Project}\"`. What governance pattern is this implementing?"
+    options:
+      A: "Service-linked role bypass"
+      B: "Attribute-Based Access Control (ABAC) — match principal and resource tags"
+      C: "Cross-account trust"
+      D: "Federation via SAML"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html"

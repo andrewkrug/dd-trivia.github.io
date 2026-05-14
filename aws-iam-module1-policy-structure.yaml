@@ -1,0 +1,243 @@
+metadata:
+  title: "AWS IAM Module 1 — Policy Structure & Common Misconfigurations"
+  version: "1.0"
+questions:
+  - id: 1
+    value: 100
+    difficulty: "Easy"
+    question: "Which of the following is a required top-level element in every IAM policy statement?"
+    options:
+      A: "Sid"
+      B: "Effect"
+      C: "Condition"
+      D: "Principal"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html"
+
+  - id: 2
+    value: 200
+    difficulty: "Easy"
+    question: "What two values are allowed for the Effect element of an IAM policy statement?"
+    options:
+      A: "Grant or Revoke"
+      B: "Permit or Forbid"
+      C: "Allow or Deny"
+      D: "Accept or Reject"
+    answer: "C"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_effect.html"
+
+  - id: 3
+    value: 300
+    difficulty: "Easy"
+    question: "Which IAM policy element identifies the AWS service operations a statement applies to (for example, s3:GetObject)?"
+    options:
+      A: "Resource"
+      B: "Action"
+      C: "Principal"
+      D: "Statement"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_action.html"
+
+  - id: 4
+    value: 400
+    difficulty: "Easy"
+    question: "An identity-based policy granting Action: \"*\" on Resource: \"*\" is most commonly described as which anti-pattern?"
+    options:
+      A: "Confused deputy"
+      B: "Privilege escalation by design"
+      C: "Overly permissive / star-star policy"
+      D: "Implicit deny"
+    answer: "C"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+
+  - id: 5
+    value: 500
+    difficulty: "Easy"
+    question: "In IAM, what is the default policy evaluation outcome when no statement explicitly allows a request?"
+    options:
+      A: "Implicit allow"
+      B: "Implicit deny"
+      C: "Conditional allow"
+      D: "Service default"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+
+  - id: 6
+    value: 600
+    difficulty: "Medium"
+    question: "Which IAM policy element appears in resource-based policies (like an S3 bucket policy) but is generally NOT used in identity-based policies?"
+    options:
+      A: "Effect"
+      B: "Principal"
+      C: "Action"
+      D: "Resource"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html"
+
+  - id: 7
+    value: 700
+    difficulty: "Medium"
+    question: "What does the NotAction element do in an IAM policy?"
+    options:
+      A: "Denies the listed actions explicitly"
+      B: "Matches every action except those listed"
+      C: "Logs the listed actions to CloudTrail only"
+      D: "Indicates actions that require MFA"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_notaction.html"
+
+  - id: 8
+    value: 800
+    difficulty: "Medium"
+    question: "Combining Effect: Allow with NotAction is risky primarily because:"
+    options:
+      A: "It is not supported by IAM"
+      B: "It implicitly allows every action not listed, often broader than intended"
+      C: "It only works on S3 buckets"
+      D: "It requires a wildcard Principal"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_notaction.html"
+
+  - id: 9
+    value: 900
+    difficulty: "Medium"
+    question: "In IAM policy evaluation, an explicit Deny anywhere in the applicable policies has what effect?"
+    options:
+      A: "It is overridden by an explicit Allow in an identity-based policy"
+      B: "It is ignored if the principal is an administrator"
+      C: "It always wins and the request is denied"
+      D: "It only applies if no Condition keys are used"
+    answer: "C"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+
+  - id: 10
+    value: 1000
+    difficulty: "Medium"
+    question: "Which Condition operator should you use to require that requests come from a specific VPC endpoint?"
+    options:
+      A: "StringLike on aws:SourceIp"
+      B: "StringEquals on aws:SourceVpce"
+      C: "Bool on aws:SecureTransport"
+      D: "IpAddress on aws:VpcSourceIp"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourcevpce"
+
+  - id: 11
+    value: 1500
+    difficulty: "Medium"
+    question: "What is the practical effect of an S3 bucket policy that uses Principal: \"*\" with no Condition keys?"
+    options:
+      A: "Only authenticated AWS principals can access the bucket"
+      B: "Anonymous (public) access is granted to anyone on the internet"
+      C: "Access is limited to the account that owns the bucket"
+      D: "Access requires signed URLs"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-policy-language-overview.html"
+
+  - id: 12
+    value: 2000
+    difficulty: "Medium"
+    question: "Which Condition key would you add to a trust policy to mitigate the confused deputy problem for a cross-account role assumption?"
+    options:
+      A: "aws:SourceIp"
+      B: "aws:UserAgent"
+      C: "sts:ExternalId"
+      D: "aws:CurrentTime"
+    answer: "C"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user_externalid.html"
+
+  - id: 13
+    value: 2500
+    difficulty: "Medium"
+    question: "What is a 'managed policy' in IAM?"
+    options:
+      A: "A policy embedded directly into a single user, group, or role"
+      B: "A standalone policy that can be attached to multiple identities and is versioned"
+      C: "A policy automatically generated from CloudTrail logs"
+      D: "A policy managed by AWS Organizations only"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html"
+
+  - id: 14
+    value: 3000
+    difficulty: "Medium"
+    question: "Which characteristic distinguishes inline policies from managed policies?"
+    options:
+      A: "Inline policies are reusable across many identities"
+      B: "Inline policies have a strict one-to-one relationship with the identity they are embedded in"
+      C: "Inline policies support versioning and rollback"
+      D: "Inline policies are evaluated before SCPs"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html"
+
+  - id: 15
+    value: 3500
+    difficulty: "Medium"
+    question: "Why is `\"Resource\": \"arn:aws:s3:::my-bucket\"` (without `/*`) insufficient to grant s3:GetObject?"
+    options:
+      A: "GetObject requires the bucket name in lowercase only"
+      B: "Object-level actions need the `/object-key` portion of the ARN, e.g. `arn:aws:s3:::my-bucket/*`"
+      C: "The Resource element does not apply to S3"
+      D: "S3 requires the region in the ARN"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-arn-format.html"
+
+  - id: 16
+    value: 4000
+    difficulty: "Hard"
+    question: "An IAM policy attached to a user grants s3:* on *, but an SCP at the OU level denies s3:DeleteBucket. What is the effective permission on s3:DeleteBucket for that user?"
+    options:
+      A: "Allowed — identity policies override SCPs"
+      B: "Denied — SCP denies always win over identity allows"
+      C: "Allowed only with MFA"
+      D: "Allowed only from the management account"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_evaluation.html"
+
+  - id: 17
+    value: 4500
+    difficulty: "Hard"
+    question: "Which Condition key enforces that a request is made over TLS/HTTPS?"
+    options:
+      A: "aws:SecureTransport"
+      B: "aws:RequireTLS"
+      C: "aws:ViaAWSService"
+      D: "aws:PrincipalIsAWSService"
+    answer: "A"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-securetransport"
+
+  - id: 18
+    value: 5000
+    difficulty: "Hard"
+    question: "A common privilege escalation misconfiguration is granting iam:CreatePolicyVersion without restrictions. Why is this dangerous?"
+    options:
+      A: "It allows the user to log in as root"
+      B: "It lets the user set a new policy version as default, effectively rewriting any policy they can target"
+      C: "It bypasses MFA"
+      D: "It disables CloudTrail logging"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-versions.html"
+
+  - id: 19
+    value: 6000
+    difficulty: "Hard"
+    question: "Which of the following Resource ARN patterns most narrowly scopes a policy to a single DynamoDB table named Orders in us-east-1, account 111122223333?"
+    options:
+      A: "arn:aws:dynamodb:*:*:table/*"
+      B: "arn:aws:dynamodb:us-east-1:111122223333:table/Orders"
+      C: "arn:aws:dynamodb:::table/Orders"
+      D: "arn:aws:dynamodb:us-east-1:111122223333:*"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/security-iam.html"
+
+  - id: 20
+    value: 7000
+    difficulty: "Hard"
+    question: "Which IAM misconfiguration most directly enables a user to escalate to administrator by attaching a higher-privileged managed policy to themselves?"
+    options:
+      A: "Granting iam:GetUser on the user's own ARN"
+      B: "Granting iam:AttachUserPolicy without a permissions boundary or resource scoping"
+      C: "Granting sts:GetCallerIdentity"
+      D: "Granting iam:ListPolicies"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"

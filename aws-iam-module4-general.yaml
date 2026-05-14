@@ -1,0 +1,243 @@
+metadata:
+  title: "AWS IAM Module 4 — General AWS Identity Knowledge"
+  version: "1.0"
+questions:
+  - id: 1
+    value: 100
+    difficulty: "Easy"
+    question: "Which AWS service provides temporary, limited-privilege credentials for principals?"
+    options:
+      A: "AWS KMS"
+      B: "AWS STS (Security Token Service)"
+      C: "Amazon Cognito User Pools"
+      D: "AWS Secrets Manager"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html"
+
+  - id: 2
+    value: 200
+    difficulty: "Easy"
+    question: "What is the AWS-recommended security practice for the root user of an AWS account?"
+    options:
+      A: "Use the root user for daily administration"
+      B: "Enable MFA, lock away the credentials, and use IAM identities for daily work"
+      C: "Share root credentials with the team"
+      D: "Create programmatic access keys for the root user"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#lock-away-credentials"
+
+  - id: 3
+    value: 300
+    difficulty: "Easy"
+    question: "Which service is AWS's recommended way to manage workforce sign-in and assignments across multiple AWS accounts?"
+    options:
+      A: "IAM users in each account"
+      B: "AWS IAM Identity Center (successor to AWS SSO)"
+      C: "Amazon Cognito Identity Pools"
+      D: "AWS Directory Service for Microsoft AD"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+
+  - id: 4
+    value: 400
+    difficulty: "Easy"
+    question: "An EC2 instance should access S3. What is the AWS-recommended way to grant it permissions?"
+    options:
+      A: "Embed long-lived IAM user access keys in user data"
+      B: "Attach an IAM role to the instance via an instance profile"
+      C: "Use the root user's access keys"
+      D: "Open the S3 bucket publicly"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html"
+
+  - id: 5
+    value: 500
+    difficulty: "Easy"
+    question: "What does IAM Access Analyzer's 'external access' analyzer identify?"
+    options:
+      A: "Internal employees not using MFA"
+      B: "Resources in your account or organization that are shared with external entities"
+      C: "Cost anomalies"
+      D: "Public IP addresses on EC2"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html"
+
+  - id: 6
+    value: 600
+    difficulty: "Medium"
+    question: "Which API call returns the AWS account ID, IAM user/role ARN, and user ID of the caller, and requires no permissions?"
+    options:
+      A: "iam:GetUser"
+      B: "sts:GetCallerIdentity"
+      C: "organizations:DescribeAccount"
+      D: "iam:GetAccountSummary"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/STS/latest/APIReference/API_GetCallerIdentity.html"
+
+  - id: 7
+    value: 700
+    difficulty: "Medium"
+    question: "Service-linked roles are characterized by which property?"
+    options:
+      A: "They can be deleted at any time without consequence"
+      B: "They are predefined by the linked AWS service, and the service controls the role's permissions"
+      C: "They never appear in CloudTrail"
+      D: "They are created only by the root user"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_terms-and-concepts.html#iam-term-service-linked-role"
+
+  - id: 8
+    value: 800
+    difficulty: "Medium"
+    question: "Which credential type does IMDSv2 (Instance Metadata Service v2) protect against, compared to IMDSv1?"
+    options:
+      A: "TLS downgrade attacks"
+      B: "Server-side request forgery (SSRF) attacks that exfiltrate instance role credentials"
+      C: "DNS spoofing"
+      D: "Brute-force MFA"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html"
+
+  - id: 9
+    value: 900
+    difficulty: "Medium"
+    question: "Which condition key reflects whether the calling principal is an AWS service making a call on a user's behalf?"
+    options:
+      A: "aws:PrincipalType"
+      B: "aws:CalledVia"
+      C: "aws:UserAgent"
+      D: "aws:RequestTag"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-calledvia"
+
+  - id: 10
+    value: 1000
+    difficulty: "Medium"
+    question: "Which Amazon service is best for federating end-user (customer) identities and granting temporary AWS credentials to mobile or web apps?"
+    options:
+      A: "AWS Directory Service Simple AD"
+      B: "Amazon Cognito Identity Pools"
+      C: "IAM users"
+      D: "AWS Resource Access Manager"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-identity.html"
+
+  - id: 11
+    value: 1500
+    difficulty: "Medium"
+    question: "Which feature lets you use SAML 2.0 to federate users from an on-prem IdP to AWS without creating IAM users?"
+    options:
+      A: "AWS IAM SAML 2.0 identity providers paired with IAM roles trusted by that IdP"
+      B: "AWS Backup"
+      C: "AWS Glue Crawlers"
+      D: "Amazon Detective"
+    answer: "A"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html"
+
+  - id: 12
+    value: 2000
+    difficulty: "Medium"
+    question: "AWS Organizations Service Control Policies (SCPs) can do what?"
+    options:
+      A: "Grant permissions to principals"
+      B: "Set the maximum available permissions for accounts in an organization (they restrict, they don't grant)"
+      C: "Replace IAM roles"
+      D: "Bypass explicit denies in identity policies"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+
+  - id: 13
+    value: 2500
+    difficulty: "Medium"
+    question: "Which feature is recommended for granting AWS access to GitHub Actions workflows without long-lived secrets?"
+    options:
+      A: "Storing IAM access keys as GitHub secrets"
+      B: "OIDC federation from GitHub to an IAM role using sts:AssumeRoleWithWebIdentity"
+      C: "Using the root user's keys"
+      D: "Sharing a single IAM user across all workflows"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html"
+
+  - id: 14
+    value: 3000
+    difficulty: "Medium"
+    question: "Which sts API call returns credentials based on an OIDC identity token (e.g., from EKS pod identity or GitHub Actions)?"
+    options:
+      A: "sts:AssumeRole"
+      B: "sts:AssumeRoleWithWebIdentity"
+      C: "sts:GetFederationToken"
+      D: "sts:DecodeAuthorizationMessage"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html"
+
+  - id: 15
+    value: 3500
+    difficulty: "Medium"
+    question: "Which AWS service is the recommended store for application secrets such as database credentials, with automatic rotation?"
+    options:
+      A: "AWS Systems Manager Parameter Store standard tier"
+      B: "AWS Secrets Manager"
+      C: "Amazon S3 with SSE-S3"
+      D: "Amazon DynamoDB"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+
+  - id: 16
+    value: 4000
+    difficulty: "Hard"
+    question: "Which condition key would you use to ensure a request was made by a principal from a specific AWS Organization Organizational Unit (OU)?"
+    options:
+      A: "aws:PrincipalOrgID"
+      B: "aws:PrincipalOrgPaths"
+      C: "aws:SourceOu"
+      D: "aws:PrincipalAccount"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-principalorgpaths"
+
+  - id: 17
+    value: 4500
+    difficulty: "Hard"
+    question: "When using EKS Pod Identity (or IRSA), what identity does the pod present to AWS to obtain credentials?"
+    options:
+      A: "The EC2 instance role of the worker node"
+      B: "An OIDC-signed service account token that maps to an IAM role"
+      C: "A static IAM user access key"
+      D: "The Kubernetes API server's TLS cert"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html"
+
+  - id: 18
+    value: 5000
+    difficulty: "Hard"
+    question: "What is the maximum session duration that can be configured for an IAM role assumed via the console or CLI?"
+    options:
+      A: "1 hour, fixed"
+      B: "Up to 12 hours, configurable per role (MaxSessionDuration)"
+      C: "Unlimited"
+      D: "24 hours, fixed"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html#id_roles_use_view-role-max-session"
+
+  - id: 19
+    value: 6000
+    difficulty: "Hard"
+    question: "Which IAM policy variable resolves to the user's friendly name (or role session name) inside a policy at evaluation time?"
+    options:
+      A: "${aws:username}"
+      B: "${aws:userid}"
+      C: "${aws:principalArn}"
+      D: "${aws:RequestedRegion}"
+    answer: "A"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_variables.html"
+
+  - id: 20
+    value: 7000
+    difficulty: "Hard"
+    question: "Which is the correct precedence summary for an IAM authorization decision across SCPs, identity policies, resource policies, permissions boundaries, and session policies?"
+    options:
+      A: "An explicit Deny in ANY applicable policy denies the request; otherwise the request is allowed only if every policy type that applies allows it"
+      B: "Identity policies always override SCPs"
+      C: "Resource policies always override identity policies"
+      D: "Session policies grant additional privileges beyond the role"
+    answer: "A"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"

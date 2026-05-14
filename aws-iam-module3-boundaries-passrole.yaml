@@ -1,0 +1,243 @@
+metadata:
+  title: "AWS IAM Module 3 — Permissions Boundaries, PassRole & Resource Policies"
+  version: "1.0"
+questions:
+  - id: 1
+    value: 100
+    difficulty: "Easy"
+    question: "A permissions boundary in IAM defines what?"
+    options:
+      A: "The minimum permissions a principal must have"
+      B: "The maximum permissions an identity-based policy can grant to a user or role"
+      C: "The CloudTrail logging scope"
+      D: "The IP address allow list"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+
+  - id: 2
+    value: 200
+    difficulty: "Easy"
+    question: "Which IAM action is required to launch an EC2 instance with a specified instance profile/role attached?"
+    options:
+      A: "iam:CreateRole"
+      B: "iam:PassRole"
+      C: "ec2:AttachInstanceProfile"
+      D: "sts:AssumeRole"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html"
+
+  - id: 3
+    value: 300
+    difficulty: "Easy"
+    question: "An S3 bucket policy is an example of which kind of IAM policy?"
+    options:
+      A: "Identity-based policy"
+      B: "Resource-based policy"
+      C: "Permissions boundary"
+      D: "Service Control Policy"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#policies_resource-based"
+
+  - id: 4
+    value: 400
+    difficulty: "Easy"
+    question: "A trust policy on an IAM role specifies which of the following?"
+    options:
+      A: "What actions the role can perform"
+      B: "Which principals are allowed to assume the role"
+      C: "The role's session duration only"
+      D: "The CloudTrail destination"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_terms-and-concepts.html"
+
+  - id: 5
+    value: 500
+    difficulty: "Easy"
+    question: "Which Condition key restricts `iam:PassRole` to a specific AWS service?"
+    options:
+      A: "aws:SourceAccount"
+      B: "iam:PassedToService"
+      C: "aws:RequestedRegion"
+      D: "iam:RoleName"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html#use-passrole-restrictions"
+
+  - id: 6
+    value: 600
+    difficulty: "Medium"
+    question: "If a user has an identity policy allowing `s3:*` but a permissions boundary that only allows `s3:GetObject`, what can the user do?"
+    options:
+      A: "All s3 actions"
+      B: "Only s3:GetObject — effective permissions are the intersection of identity policy and boundary"
+      C: "No s3 actions"
+      D: "Only s3:PutObject"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+
+  - id: 7
+    value: 700
+    difficulty: "Medium"
+    question: "Which is TRUE about permissions boundaries?"
+    options:
+      A: "They grant permissions on their own"
+      B: "They only limit the maximum permissions; an identity policy is still required to grant access"
+      C: "They override explicit Deny statements"
+      D: "They apply to all accounts in an organization"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+
+  - id: 8
+    value: 800
+    difficulty: "Medium"
+    question: "What is the recommended way to delegate IAM user/role creation to developers without letting them escalate privileges?"
+    options:
+      A: "Give them iam:* and audit logs daily"
+      B: "Require that any IAM entity they create has a specific permissions boundary attached"
+      C: "Allow only root to create roles"
+      D: "Disable IAM entirely"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html#access_policies_boundaries-delegate"
+
+  - id: 9
+    value: 900
+    difficulty: "Medium"
+    question: "Which condition combination is recommended in a cross-service resource policy to prevent the confused deputy problem?"
+    options:
+      A: "aws:SourceAccount and aws:SourceArn on the calling service principal"
+      B: "aws:UserAgent and aws:Referer"
+      C: "aws:SecureTransport only"
+      D: "aws:CurrentTime only"
+    answer: "A"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html"
+
+  - id: 10
+    value: 1000
+    difficulty: "Medium"
+    question: "An IAM role's trust policy uses `\"Principal\": { \"AWS\": \"arn:aws:iam::111122223333:root\" }`. What does this grant?"
+    options:
+      A: "Only the root user of account 111122223333 can assume the role"
+      B: "Any identity in account 111122223333 (with appropriate identity-policy permission) can assume the role"
+      C: "Anyone on the internet can assume the role"
+      D: "Only AWS-managed services can assume the role"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html#principal-accounts"
+
+  - id: 11
+    value: 1500
+    difficulty: "Medium"
+    question: "Why is granting `iam:PassRole` with `Resource: \"*\"` considered dangerous?"
+    options:
+      A: "It logs too many CloudTrail events"
+      B: "It lets the user pass ANY role (including admin roles) to a service, often achieving privilege escalation"
+      C: "It increases STS costs"
+      D: "It disables MFA enforcement"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html"
+
+  - id: 12
+    value: 2000
+    difficulty: "Medium"
+    question: "Which IAM concept can grant cross-account access without requiring the caller to switch roles via STS?"
+    options:
+      A: "Permissions boundaries"
+      B: "Resource-based policies (e.g., S3 bucket policy, KMS key policy)"
+      C: "Service Control Policies"
+      D: "Inline identity policies"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#policies_resource-based"
+
+  - id: 13
+    value: 2500
+    difficulty: "Medium"
+    question: "For an AWS KMS customer-managed key, what is the practical effect if the key policy does not grant access to the root user of the owning account?"
+    options:
+      A: "The key cannot be used by anyone, and the account may lose access to the key entirely"
+      B: "The key is automatically deleted"
+      C: "All IAM users still have access by default"
+      D: "Only AWS Support can use it"
+    answer: "A"
+    reference: "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html#key-policy-default"
+
+  - id: 14
+    value: 3000
+    difficulty: "Medium"
+    question: "A user has `iam:PassRole` only when the Condition `iam:PassedToService` equals `ec2.amazonaws.com`. What can they do?"
+    options:
+      A: "Pass the role to any AWS service"
+      B: "Pass the role only when the consuming service is EC2 (e.g., launching an EC2 instance with the role)"
+      C: "Assume the role themselves"
+      D: "Delete the role"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html#use-passrole-restrictions"
+
+  - id: 15
+    value: 3500
+    difficulty: "Medium"
+    question: "In a cross-account S3 access scenario, where must permission be granted?"
+    options:
+      A: "Only on the bucket policy in the resource account"
+      B: "Only on the caller's identity policy in the calling account"
+      C: "On BOTH the caller's identity policy AND the bucket's resource policy"
+      D: "Only via a Service Control Policy"
+    answer: "C"
+    reference: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/example-walkthroughs-managing-access-example2.html"
+
+  - id: 16
+    value: 4000
+    difficulty: "Hard"
+    question: "A role has identity policy allowing `s3:GetObject` on `*`, a permissions boundary allowing `s3:*` on `arn:aws:s3:::data-*`, and an SCP denying `s3:GetObject` on `arn:aws:s3:::data-secret/*`. Can the role read `arn:aws:s3:::data-secret/file.txt`?"
+    options:
+      A: "Yes — identity allow wins"
+      B: "No — the SCP explicit deny blocks it regardless of identity policy and boundary"
+      C: "Yes — boundaries override SCPs"
+      D: "Only with MFA"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+
+  - id: 17
+    value: 4500
+    difficulty: "Hard"
+    question: "Which statement about session policies passed during AssumeRole is correct?"
+    options:
+      A: "They expand the assumed role's permissions"
+      B: "They further restrict the assumed role's effective permissions for that session"
+      C: "They override the trust policy"
+      D: "They replace the permissions boundary"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#policies_session"
+
+  - id: 18
+    value: 5000
+    difficulty: "Hard"
+    question: "When using `iam:PermissionsBoundary` as a Condition on `iam:CreateRole`, what does it enforce?"
+    options:
+      A: "That the new role has a specific managed policy attached as its permissions boundary"
+      B: "That the new role is named with a prefix"
+      C: "That the new role uses MFA"
+      D: "That the new role has no inline policies"
+    answer: "A"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html#access_policies_boundaries-permissions"
+
+  - id: 19
+    value: 6000
+    difficulty: "Hard"
+    question: "An attacker compromises a role that has only `iam:CreatePolicyVersion` and `iam:SetDefaultPolicyVersion` permissions. Why is this still potentially catastrophic without a permissions boundary on the affected policies?"
+    options:
+      A: "It is harmless — these actions don't change permissions"
+      B: "They can create a new version of a customer-managed policy that grants admin and set it default, escalating privileges of any identity using that policy"
+      C: "They can delete CloudTrail"
+      D: "They can disable MFA"
+    answer: "B"
+    reference: "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-versions.html"
+
+  - id: 20
+    value: 7000
+    difficulty: "Hard"
+    question: "A Lambda function's resource policy grants `lambda:InvokeFunction` to `\"Principal\": { \"Service\": \"events.amazonaws.com\" }`. To safely scope this to a single EventBridge rule, you should add which Condition?"
+    options:
+      A: "aws:SourceArn matching the EventBridge rule's ARN (and ideally aws:SourceAccount)"
+      B: "aws:UserAgent equal to 'EventBridge'"
+      C: "aws:SecureTransport: true"
+      D: "lambda:FunctionUrlAuthType: NONE"
+    answer: "A"
+    reference: "https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html#permissions-resource-serviceinvoke"
